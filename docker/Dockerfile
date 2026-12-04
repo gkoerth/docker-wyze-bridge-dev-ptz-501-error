@@ -1,4 +1,5 @@
 # ── Stage 1: Fetch go2rtc binary + video-rtc.js ─────────────────────────────
+# ── Stage 1: Build IDisposable go2rtc EDGE ───────────────────────────────────
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS go2rtc-fetch
 
 ARG TARGETOS
@@ -11,13 +12,19 @@ RUN apk add --no-cache git
 
 WORKDIR /build
 
-# Clone EDGE branch
 RUN git clone \
     --depth=1 \
     --branch edge \
     https://github.com/IDisposable/go2rtc.git .
 
-# Build using the fork's build flags
+# DEBUG - remove later
+RUN echo "=== BRANCH ===" && \
+    git branch --show-current && \
+    echo "=== COMMIT ===" && \
+    git rev-parse HEAD && \
+    echo "=== LOG ===" && \
+    git log -1 --oneline
+
 RUN CGO_ENABLED=0 \
     go build \
     -ldflags="-s -w" \
