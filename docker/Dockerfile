@@ -1,27 +1,25 @@
 # ── Stage 1: Fetch go2rtc binary + video-rtc.js ─────────────────────────────
-FROM alpine:3.21 AS go2rtc-fetch
-ARG GO2RTC_VERSION=1.9.14
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS go2rtc-fetch
+
+ARG TARGETOS
 ARG TARGETARCH
-# BuildKit sets TARGETARCH; the legacy builder and some GUI builds
-# (Portainer, NAS apps) don't, so fall back to the arch we're running on.
-RUN apk add --no-cache curl ca-certificates && \
-    ARCH=${TARGETARCH}; \
-    if [ -z "$ARCH" ]; then \
-      case "$(uname -m)" in \
-        x86_64) ARCH=amd64 ;; \
-        aarch64) ARCH=arm64 ;; \
-        armv7l|armv6l) ARCH=arm ;; \
-        *) ARCH="$(uname -m)" ;; \
-      esac; \
-    fi; \
-    if [ "$ARCH" = "arm" ]; then ARCH="arm"; fi; \
-    curl -fsSL \
-      "https://github.com/AlexxIT/go2rtc/releases/download/v${GO2RTC_VERSION}/go2rtc_linux_${ARCH}" \
-      -o /go2rtc && \
-    chmod +x /go2rtc && \
-    curl -fsSL \
-      "https://github.com/AlexxIT/go2rtc/raw/v${GO2RTC_VERSION}/www/video-rtc.js" \
-      -o /video-rtc.js
+
+ENV GOOS=${TARGETOS}
+ENV GOARCH=${TARGETARCH}
+
+RUN apk add --no-cache git
+
+WORKDIR /build
+
+RUN git clone https://github.com/IDisposable/go2rtc.git .
+
+RUN CGO_ENABLED=0 \
+    go build \
+    -ldflags "-s -w" \
+    -trimpath
+
+RUN cp go2rtc /go2rtc && \
+    cp www/video-rtc.js /video-rtc.js
 # ── Stage 2: Build Go binary ──────────────────────────────────────────────────
 FROM golang:1.26.4-alpine AS builder
 RUN apk add --no-cache git ca-certificates
