@@ -14,17 +14,17 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/IDisposable/docker-wyze-bridge/internal/camera"
-	"github.com/IDisposable/docker-wyze-bridge/internal/config"
-	"github.com/IDisposable/docker-wyze-bridge/internal/go2rtcmgr"
-	"github.com/IDisposable/docker-wyze-bridge/internal/issues"
-	"github.com/IDisposable/docker-wyze-bridge/internal/lanresolve"
-	"github.com/IDisposable/docker-wyze-bridge/internal/mqtt"
-	"github.com/IDisposable/docker-wyze-bridge/internal/recording"
-	"github.com/IDisposable/docker-wyze-bridge/internal/snapshot"
-	"github.com/IDisposable/docker-wyze-bridge/internal/webhooks"
-	"github.com/IDisposable/docker-wyze-bridge/internal/webui"
-	"github.com/IDisposable/docker-wyze-bridge/internal/wyzeapi"
+	"github.com/gkoerth/docker-wyze-bridge/internal/camera"
+	"github.com/gkoerth/docker-wyze-bridge/internal/config"
+	"github.com/gkoerth/docker-wyze-bridge/internal/go2rtcmgr"
+	"github.com/gkoerth/docker-wyze-bridge/internal/issues"
+	"github.com/gkoerth/docker-wyze-bridge/internal/lanresolve"
+	"github.com/gkoerth/docker-wyze-bridge/internal/mqtt"
+	"github.com/gkoerth/docker-wyze-bridge/internal/recording"
+	"github.com/gkoerth/docker-wyze-bridge/internal/snapshot"
+	"github.com/gkoerth/docker-wyze-bridge/internal/webhooks"
+	"github.com/gkoerth/docker-wyze-bridge/internal/webui"
+	"github.com/gkoerth/docker-wyze-bridge/internal/wyzeapi"
 )
 
 // Version is set at build time via ldflags.
