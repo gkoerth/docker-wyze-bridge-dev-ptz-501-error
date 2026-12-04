@@ -11,15 +11,21 @@ RUN apk add --no-cache git
 
 WORKDIR /build
 
-RUN git clone --depth=1 https://github.com/IDisposable/go2rtc.git .
+# Clone EDGE branch
+RUN git clone \
+    --depth=1 \
+    --branch edge \
+    https://github.com/IDisposable/go2rtc.git .
 
+# Build using the fork's build flags
 RUN CGO_ENABLED=0 \
     go build \
-    -ldflags "-s -w" \
+    -ldflags="-s -w" \
     -trimpath
 
-RUN install -m755 go2rtc /go2rtc && \
-    install -m644 www/video-rtc.js /video-rtc.js
+# Export artifacts expected by Wyze Bridge
+RUN cp go2rtc /go2rtc && \
+    cp www/video-rtc.js /video-rtc.js
 # ── Stage 2: Build Go binary ──────────────────────────────────────────────────
 FROM golang:1.26.4-alpine AS builder
 RUN apk add --no-cache git ca-certificates
